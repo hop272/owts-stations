@@ -1,0 +1,41 @@
+name: Validate station plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate every station folder and index.json
+        run: python3 tools/validate_station.py --all --index index.json --stations-dir stations
+      - name: Check the example zip is deterministic and matches index.json
+        run: |
+          python3 tools/package_station.py stations/stirling-test /tmp/pkg > /tmp/pkg.txt
+          cat /tmp/pkg.txt
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          sys.path.insert(0, "tools")
+          import package_station, validate_station
+          idx = json.load(open("index.json"))
+          ok = True
+          for e in idx["plugins"]:
+              folder = os.path.join("stations", e["id"])
+              if not os.path.isdir(folder):
+                  print("FAIL: missing station folder %s" % folder)
+                  ok = False
+                  continue
+              out_path, zip_name, manifest, sha, size = package_station.make_zip(folder, "/tmp/pkg")
+              if sha.lower() != e["sha256"].lower():
+                  print("FAIL %s: rebuilt zip sha256 %s != index %s" % (e["id"], sha, e["sha256"]))
+                  ok = False
+              elif size != int(e.get("size", -1)):
+                  print("FAIL %s: rebuilt zip size %d != index %s" % (e["id"], size, e.get("size")))
+                  ok = False
+              else:
+                  print("OK %s: zip %s %d bytes sha256 %s" % (e["id"], zip_name, size, sha))
+          sys.exit(0 if ok else 1)
+          PY
