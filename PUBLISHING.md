@@ -71,3 +71,50 @@ for offline testing.
 `$LINUX_TRAINSIM_OPENWORLD_DIR/stations/` when that variable is set, otherwise
 `$XDG_DATA_HOME/linux-trainsim/openworld/stations/` (`~/.local/share/...`).
 Players can drop a plugin folder or zip there by hand; the game reads it too.
+
+## 6. Using the shared station kit in a plugin
+
+The shared kit is in this repository at `assets/` (see `assets/README.md`):
+CC0 textures, low-poly GLB parts and a starter Blender file. The game still
+downloads **one zip per plugin**, and a plugin still has one model file
+(`station.glb`). The kit is not a separate download and there is no shared
+runtime path. Each plugin must carry the kit files it uses in its own zip.
+
+To use the kit in a station plugin:
+
+1. Copy the parts and textures the station needs from `assets/` into your own
+   plugin working folder, for example `stations/<id>/kit/` in your checkout.
+   Keep only what the station uses so the plugin zip stays small.
+2. Build your station model from those copies. Open
+   `assets/starter/station_kit_starter.blend` (parts and materials already
+   linked), or import/append the needed GLBs from `assets/parts/`. Keep the
+   `assets/textures/` folder next to the starter file if you use the `.blend`
+   so its relative texture paths resolve.
+3. Export one `station.glb` for the plugin with the textures embedded
+   (glTF Binary, images embedded). The GLBs in `assets/parts/` already embed
+   their textures, so importing them into your station scene keeps them
+   self-contained.
+4. Put the four plugin files at the top level of the plugin folder:
+   `station.json`, `station.glb`, `preview.png`, `credits.txt`. The game reads
+   only these files (one model, at most 64 MiB); zips are limited to 128 files
+   and 256 MiB unpacked. Extra working folders such as `kit/` are not needed
+   in the published zip, because everything used by the model is already in
+   `station.glb`.
+5. Credit the kit and the texture sources in `credits.txt`. Add a short block
+   such as:
+
+   ```text
+   Station parts and textures: OWTS Station Kit
+   (https://github.com/hop272/owts-stations/tree/main/assets), CC0-1.0.
+   Kit textures from ambientCG (CC0-1.0): Bricks085, Rock051, Bricks112B,
+   RoofingTiles013A, Concrete034, PaintedMetal012, PavingStones128, Planks040
+   (https://ambientcg.com). Glass, name board and number board textures are
+   original CC0 work from the kit. See assets/CREDITS.md for per-file sources.
+   ```
+
+   Change the list to the texture sets your plugin actually uses. Replace the
+   placeholder name board text and platform number before publishing.
+
+Do not change `index.json` or the plugin format to publish the kit. The kit
+files stay in `assets/` in this repository and are copied into each plugin
+that uses them.
