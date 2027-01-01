@@ -1,1 +1,120 @@
-PLACEHOLDER_STATION_SCHEMA
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hop272/owts-stations/main/schema/station.schema.json",
+  "title": "Open World Train Sim station plugin manifest (station.json)",
+  "description": "A station plugin is a folder or zip holding station.json, a binary glTF 2.0 model (.glb), preview.png and credits.txt. The game reads it from the user data folder (<user data>/stations/), never from the game repository. station.json sits at the top level of the folder or zip. The game validator (godot/station_plugins/station_plugin.gd) reports the field path at the start of each error, for example \"placement.offset_m: must be a number\". File checks run after these fields: the model must start with the glTF magic and version 2 and be at most 64 MiB, preview.png must start with the PNG signature and be at most 4 MiB, and credits.txt must not be empty.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "author", "version", "licence", "game_version", "stations", "placement"],
+  "properties": {
+    "schema": {
+      "description": "Format version of this manifest. Must be 1.",
+      "const": 1
+    },
+    "id": {
+      "description": "Lower-case plugin id, also the folder name under <user data>/stations/plugins/. 2 to 64 characters: a-z, 0-9, '.', '_' and '-'.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "name": {
+      "description": "Player-visible name shown on the Stations card.",
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "description": "Author or studio name.",
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "description": "Plugin version, X.Y.Z. The index uses the same version so the menu can offer Update.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "licence": {
+      "description": "Licence of the model and textures, for example CC0-1.0, CC-BY-4.0 or MIT.",
+      "type": "string",
+      "minLength": 1
+    },
+    "game_version": {
+      "description": "Game version needed, written as one or more comparators separated by spaces or commas: >=, <=, >, <, = or == followed by X.Y.Z. Examples: \">=0.6.0\", \">=0.6.0 <1.0.0\", \"=0.6.0\". The game compares against application/config/version (currently 0.6.0). A plugin that does not match is listed as not compatible and cannot be installed or switched on.",
+      "type": "string",
+      "pattern": "^\\s*(?:[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)(?:[ ,]+[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)*\\s*$"
+    },
+    "stations": {
+      "description": "Names of the stations this plugin covers, as written on the map (for example \"Dunblane\" or \"Stirling Railway Station\"). The game normalises names: lower case words, trailing \"station\", \"halt\" or \"railway\" dropped, so \"Stirling Railway Station\" and \"STIRLING\" match. The plugin model is drawn at every covered station in the loaded route. No coordinates are typed in here.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "description": {
+      "description": "Short text for the Stations card (optional).",
+      "type": "string"
+    },
+    "placement": {
+      "description": "Where the model goes at each covered station. The game takes the station and its platforms from the map data, chooses one platform, and places the model relative to that platform and its track. Model frame: origin at the ground contact point on the platform top level, +Y up, +Z along the direction of travel, +X to the left of travel (right handed).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "offset_m"],
+      "properties": {
+        "platform": {
+          "description": "Platform to place against: a platform index (0 = first, 1 = second, ...) or the string \"longest\" for the platform with the longest stretch along its track. Default \"longest\".",
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {"const": "longest"}
+          ]
+        },
+        "offset_m": {
+          "description": "Metres outward from the back edge of the platform, measured along the platform side: distance from the platform's carrier track centre = platform edge + platform width + offset_m. 0 sits at the back edge, positive moves away from the track, negative moves towards the platform. Range -20 to 200.",
+          "type": "number",
+          "minimum": -20,
+          "maximum": 200
+        },
+        "along_m": {
+          "description": "Shift along the platform in metres, positive in the direction of travel from the platform midpoint. Default 0. Range -1000 to 1000.",
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "default": 0
+        },
+        "height_m": {
+          "description": "Height shift in metres from the platform top level (the model origin is at platform top height when 0). Default 0. Range -50 to 100.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 100,
+          "default": 0
+        },
+        "follow_track": {
+          "description": "When true (default) the model +Z axis is turned to follow the track direction at the platform, so the model is aligned to the line. When false the model keeps its world axes.",
+          "type": "boolean",
+          "default": true
+        },
+        "rotation_deg": {
+          "description": "Extra turn about the vertical axis in degrees, clockwise seen from above, applied after follow_track. Use 180 to face the platform when the chosen platform is on the other side of the track. Default 0. Range -360 to 360.",
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "default": 0
+        }
+      }
+    },
+    "model": {
+      "description": "Binary glTF 2.0 model file name inside the plugin folder. Must be a plain file name ending .glb. Default \"station.glb\".",
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.glb$",
+      "default": "station.glb"
+    },
+    "preview": {
+      "description": "Preview picture file name inside the plugin folder. Must be a plain file name ending .png. Default \"preview.png\".",
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.png$",
+      "default": "preview.png"
+    },
+    "credits": {
+      "description": "Credits and sources text file inside the plugin folder. Must be a plain file name ending .txt and must not be empty. Default \"credits.txt\".",
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.txt$",
+      "default": "credits.txt"
+    }
+  }
+}

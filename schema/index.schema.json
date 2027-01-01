@@ -1,1 +1,82 @@
-PLACEHOLDER_INDEX_SCHEMA
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hop272/owts-stations/main/schema/index.schema.json",
+  "title": "Open World Train Sim station plugin index (index.json)",
+  "description": "The station index the game reads from one fixed URL (DEFAULT_INDEX_URL in godot/station_plugins/station_store.gd; default https://raw.githubusercontent.com/hop272/owts-stations/main/index.json) plus any extra index URLs the player adds. Each entry points at a plugin zip (a GitHub release asset) with its sha256 and byte size, and at a preview picture. Relative zip/preview paths are resolved against the index URL. The index is cached in <user data>/stations/cache/indexes/ and reused offline. Entries whose game_version does not match the running game are shown as not compatible and cannot be installed or switched on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "plugins"],
+  "properties": {
+    "schema": {
+      "description": "Index format version. Must be 1.",
+      "const": 1
+    },
+    "name": {
+      "description": "Human-readable name of this index.",
+      "type": "string"
+    },
+    "updated": {
+      "description": "Date of the last change, for example 2027-01-01.",
+      "type": "string"
+    },
+    "description": {
+      "description": "Optional text about this index.",
+      "type": "string"
+    },
+    "plugins": {
+      "description": "Plugins offered by this index. Ids must be unique within the index; the first index source that lists an id wins.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "author", "version", "licence", "game_version", "stations", "zip", "sha256"],
+        "properties": {
+          "id": {
+            "description": "Plugin id, same as station.json id (lower-case, 2 to 64 characters: a-z, 0-9, '.', '_', '-').",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+          },
+          "name": {"type": "string", "minLength": 1},
+          "author": {"type": "string", "minLength": 1},
+          "version": {
+            "description": "Plugin version X.Y.Z. A different version from the installed one offers Update in the menu.",
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "licence": {"type": "string", "minLength": 1},
+          "game_version": {
+            "description": "Game version needed, same rule as station.json game_version: comparators (>=, <=, >, <, =, ==) with X.Y.Z separated by spaces or commas.",
+            "type": "string",
+            "pattern": "^\\s*(?:[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)(?:[ ,]+[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)*\\s*$"
+          },
+          "stations": {
+            "description": "Station names the plugin covers (same names as station.json stations).",
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "description": {"type": "string"},
+          "zip": {
+            "description": "URL or path of the plugin zip, relative to this index.json or absolute. GitHub release asset URLs are recommended so big files stay out of the git history.",
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "description": "SHA-256 of the zip file, 64 hex characters. Downloads with a different hash are refused and deleted.",
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "size": {
+            "description": "Zip file size in bytes (0 or more). Shown as information; the game checks the hash.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "preview": {
+            "description": "Preview picture URL or path, relative to this index.json or absolute. Cached in the user data folder for offline use.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
