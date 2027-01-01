@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           base="https://raw.githubusercontent.com/hop272/open-world-train-sim/${GAME_SHA}"
           get() { curl -fsSL "$base/$1" -o "$2"; }
-          mkdir -p schema tools .github/workflows stations/stirling-test
+          mkdir -p schema tools stations/stirling-test
           get stations-repo/index.json index.json
           get stations-repo/PUBLISHING.md PUBLISHING.md
           get stations-repo/stations/stirling-test/station.json stations/stirling-test/station.json
@@ -30,7 +30,6 @@ jobs:
           get stations-repo/stations/stirling-test/credits.txt stations/stirling-test/credits.txt
           get stations-repo/tools/package_station.py tools/package_station.py
           get stations-repo/tools/validate_station.py tools/validate_station.py
-          get stations-repo/.github/workflows/validate.yml .github/workflows/validate.yml
           get godot/station_plugins/station.schema.json schema/station.schema.json
           get godot/station_plugins/index.schema.json schema/index.schema.json
       - name: Validate station content
