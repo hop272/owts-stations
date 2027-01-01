@@ -1,33 +1,23 @@
 # Publishing owts-stations
 
-Steps for the maintainer (Struan). Nothing here has been created on GitHub by
-the station plugin job: this folder is ready to push.
+How the content is published. The public repository
+`https://github.com/hop272/owts-stations` is live: `main` holds the contents
+of `stations-repo/` (plus `schema/` copies) and release `v1.0.0` holds
+`stirling-test-1.0.0.zip`.
 
-## 1. Create the repository
+## 1. Updating the repository
 
-1. On GitHub create a **public** repository `hop272/owts-stations` (no README,
-   no licence file, no .gitignore).
-2. Push the contents of `stations-repo/` from the game repository to the
-   `main` branch of the new repository:
-
-   ```sh
-   cd /path/to/open-world-train-sim/stations-repo
-   git init -b main
-   git add .
-   git commit -m "Station plugin index and example station"
-   git remote add origin https://github.com/hop272/owts-stations.git
-   git push -u origin main
-   ```
-
-3. The game's default index URL is already
-   `https://raw.githubusercontent.com/hop272/owts-stations/main/index.json`.
-   If the repository has a different owner or name, change `DEFAULT_INDEX_URL`
-   in `godot/station_plugins/station_store.gd` (one line; players can also add
-   another index URL in Options > Stations).
+Push changes from `stations-repo/` in the game repository to the `main`
+branch of `https://github.com/hop272/owts-stations`, and keep `schema/` in
+sync with `godot/station_plugins/*.schema.json`. The game's default index URL
+is `https://raw.githubusercontent.com/hop272/owts-stations/main/index.json`.
+If the repository has a different owner or name, change `DEFAULT_INDEX_URL`
+in `godot/station_plugins/station_store.gd` (one line; players can also add
+another index URL in Options > Stations).
 
 ## 2. Release the example station zip
 
-`index.json` already lists `stirling-test` 1.0.0 with the release URL
+`index.json` lists `stirling-test` 1.0.0 with the release URL
 `https://github.com/hop272/owts-stations/releases/download/v1.0.0/stirling-test-1.0.0.zip`,
 its sha256 and size. The zip is not in git: build it and upload it as a
 release asset.
@@ -38,10 +28,12 @@ python3 tools/package_station.py stations/stirling-test /tmp/out \
   --zip-url-base https://github.com/hop272/owts-stations/releases/download/v1.0.0
 ```
 
-Create the release `v1.0.0` on the new repository and upload
-`/tmp/out/stirling-test-1.0.0.zip`. The printed `sha256` and `size` must match
-the entry in `index.json` (the zip is built deterministically, so rebuilding
-the folder gives the same hash).
+Release `v1.0.0` already holds `/tmp/out/stirling-test-1.0.0.zip` (8532 bytes,
+sha256 `cf15b7d79edc169abce7505797184fed97c7833b25ccc135bad73f966f70e4cc`).
+For a new station or version, create the matching release tag and upload the
+zip printed by the command. The printed `sha256` and `size` must match the
+entry in `index.json` (the zip is built deterministically, so rebuilding the
+folder gives the same hash).
 
 ## 3. Adding or updating a station plugin
 
