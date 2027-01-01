@@ -1,0 +1,74 @@
+name: Import station content and publish test release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Import content from the game repository
+        env:
+          GAME_SHA: e1d36241
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/hop272/open-world-train-sim/${GAME_SHA}"
+          get() { curl -fsSL "$base/$1" -o "$2"; }
+          mkdir -p schema tools .github/workflows stations/stirling-test
+          get stations-repo/index.json index.json
+          get stations-repo/PUBLISHING.md PUBLISHING.md
+          get stations-repo/stations/stirling-test/station.json stations/stirling-test/station.json
+          get stations-repo/stations/stirling-test/station.glb stations/stirling-test/station.glb
+          get stations-repo/stations/stirling-test/preview.png stations/stirling-test/preview.png
+          get stations-repo/stations/stirling-test/credits.txt stations/stirling-test/credits.txt
+          get stations-repo/tools/package_station.py tools/package_station.py
+          get stations-repo/tools/validate_station.py tools/validate_station.py
+          get stations-repo/.github/workflows/validate.yml .github/workflows/validate.yml
+          get godot/station_plugins/station.schema.json schema/station.schema.json
+          get godot/station_plugins/index.schema.json schema/index.schema.json
+      - name: Validate station content
+        run: python3 tools/validate_station.py --all --index index.json --stations-dir stations
+      - name: Commit imported content
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No content changes"
+          else
+            git commit -m "Import station content from the game repository"
+            git push origin main
+          fi
+      - name: Build zip and publish release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          python3 tools/package_station.py stations/stirling-test /tmp/pkg --zip-url-base https://github.com/hop272/owts-stations/releases/download/v1.0.0 > /tmp/pkg.txt
+          cat /tmp/pkg.txt
+          python3 - <<'PY'
+          import hashlib, json
+          idx = json.load(open("index.json"))["plugins"][0]
+          raw = open("/tmp/pkg/stirling-test-1.0.0.zip", "rb").read()
+          h = hashlib.sha256(raw).hexdigest()
+          print("built sha256", h, "size", len(raw), "index", idx["sha256"], idx["size"])
+          assert h == idx["sha256"].lower(), "sha256 mismatch"
+          assert len(raw) == int(idx["size"]), "size mismatch"
+          PY
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            if ! gh release view v1.0.0 --json assets --jq '.assets[].name' | grep -qx "stirling-test-1.0.0.zip"; then
+              gh release upload v1.0.0 /tmp/pkg/stirling-test-1.0.0.zip
+            fi
+          else
+            gh release create v1.0.0 /tmp/pkg/stirling-test-1.0.0.zip --title "v1.0.0" --notes "First station plugin index and the Stirling test station. Asset: stirling-test-1.0.0.zip."
+          fi
+          gh release view v1.0.0 --json url,assets
