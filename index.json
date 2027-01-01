@@ -19,6 +19,22 @@
       "sha256": "cf15b7d79edc169abce7505797184fed97c7833b25ccc135bad73f966f70e4cc",
       "size": 8532,
       "preview": "https://raw.githubusercontent.com/hop272/owts-stations/main/stations/stirling-test/preview.png"
+    },
+    {
+      "id": "stirling",
+      "name": "Stirling Station",
+      "author": "Struan Mountford",
+      "version": "1.0.0",
+      "licence": "CC-BY-4.0",
+      "game_version": ">=0.6.0",
+      "stations": [
+        "Stirling"
+      ],
+      "description": "Detailed model of Stirling railway station, Scotland: the 1915 James Miller sandstone entrance front with crow-stepped gables, clock and glass porch, the glazed concourse dome, white and blue platform buildings, glazed canopies with cast-iron columns and white valances, and the covered lattice footbridge with stairs and lifts. Built from freely licensed reference photos and OpenStreetMap data.",
+      "zip": "https://github.com/hop272/owts-stations/releases/download/v1.1.0/stirling-1.0.0.zip",
+      "sha256": "d91111ac5408a3be6e672892ae3b22494e2c78dae81de5ea7dde13688d6c6800",
+      "size": 2611255,
+      "preview": "https://raw.githubusercontent.com/hop272/owts-stations/main/stations/stirling/preview.png"
     }
   ]
 }
