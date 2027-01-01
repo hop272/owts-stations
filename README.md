@@ -9,6 +9,10 @@ apart from the game repository:
   (`https://raw.githubusercontent.com/hop272/owts-stations/main/index.json`).
 - `stations/<id>/`: one folder per station plugin with `station.json`,
   `station.glb`, `preview.png` and `credits.txt`.
+- `assets/`: shared CC0 station kit: textures, ready-made GLB parts
+  (bench, lamp post, litter bin, planters, fence, railing, platform coping,
+  canopy frame, name and number boards) and a starter Blender file. See
+  [`assets/README.md`](assets/README.md) and [`assets/CREDITS.md`](assets/CREDITS.md).
 - `previews/`: optional extra preview pictures (index entries may point at
   `stations/<id>/preview.png` or here).
 - `schema/`: JSON Schema files for `station.json` and `index.json`.
