@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "stirling-test",
+  "name": "Stirling Test Station",
+  "author": "Open World Train Sim test",
+  "version": "1.0.0",
+  "licence": "CC0-1.0",
+  "game_version": ">=0.6.0",
+  "description": "Example station building for Stirling: cream walls, teal gable roof, platform canopy wall. Replace with a realistic model for the real station.",
+  "stations": [
+    "Stirling"
+  ],
+  "placement": {
+    "platform": "longest",
+    "offset_m": 5.0,
+    "along_m": 0.0,
+    "height_m": 0.0,
+    "follow_track": true,
+    "rotation_deg": 0.0
+  },
+  "model": "station.glb",
+  "preview": "preview.png",
+  "credits": "credits.txt"
+}

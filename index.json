@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "Open World Train Sim station plugins",
+  "updated": "2027-01-01",
+  "description": "Station plugins for Open World Train Sim. Each zip is a GitHub release asset; previews are served from this repository.",
+  "plugins": [
+    {
+      "id": "stirling-test",
+      "name": "Stirling Test Station",
+      "author": "Open World Train Sim test",
+      "version": "1.0.0",
+      "licence": "CC0-1.0",
+      "game_version": ">=0.6.0",
+      "stations": [
+        "Stirling"
+      ],
+      "description": "Example station building for Stirling: cream walls, teal gable roof, platform canopy wall. Replace with a realistic model for the real station.",
+      "zip": "https://github.com/hop272/owts-stations/releases/download/v1.0.0/stirling-test-1.0.0.zip",
+      "sha256": "cf15b7d79edc169abce7505797184fed97c7833b25ccc135bad73f966f70e4cc",
+      "size": 8532,
+      "preview": "https://raw.githubusercontent.com/hop272/owts-stations/main/stations/stirling-test/preview.png"
+    }
+  ]
+}

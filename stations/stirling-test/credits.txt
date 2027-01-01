@@ -1,0 +1,3 @@
+Stirling example station model and preview drawn in code for Open World Train Sim.
+Licence: CC0-1.0 (public domain dedication).
+No third-party textures or models.
