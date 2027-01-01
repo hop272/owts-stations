@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "stirling",
+  "name": "Stirling Station Tile",
+  "author": "Struan Mountford",
+  "version": "1.0.0",
+  "licence": "CC-BY-4.0",
+  "game_version": ">=0.6.0",
+  "description": "Stirling station on the 500 m route tile at Stirling. The station entry holds the detailed Stirling station model in the station plugin format, placed on the platform from the map data. Ground, roads, buildings, walls, track detail and scenery stay generated map content where this tile has no entry for that layer.",
+  "stations": ["Stirling"],
+  "world_position": {"x": -71.59, "y": 14.40, "z": -53.53},
+  "entries": [
+    {"kind": "station", "dir": "station"}
+  ],
+  "preview": "preview.png",
+  "credits": "credits.txt"
+}

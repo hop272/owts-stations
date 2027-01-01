@@ -1,21 +1,26 @@
 # owts-stations
 
-Station plugins for Open World Train Sim: the list, previews and station files, downloaded on demand in the game.
+Station plugins and editable tiles for Open World Train Sim: the indexes, previews and content files, downloaded on demand in the game.
 
 This repository holds the **stations content** for Open World Train Sim, kept
 apart from the game repository:
 
-- `index.json`: the list the game reads from one fixed URL
+- `index.json`: the station plugin list the game reads from one fixed URL
   (`https://raw.githubusercontent.com/hop272/owts-stations/main/index.json`).
 - `stations/<id>/`: one folder per station plugin with `station.json`,
   `station.glb`, `preview.png` and `credits.txt`.
-- `previews/`: optional extra preview pictures (index entries may point at
-  `stations/<id>/preview.png` or here).
-- `schema/`: JSON Schema files for `station.json` and `index.json`.
-- `tools/`: `validate_station.py` and `package_station.py` (Python 3 standard
-  library only).
+- `tiles/index.json` and `tiles/<id>/`: editable 500 m route tiles. Each tile
+  folder holds `tile.json`, `preview.png`, `credits.txt` and optional entry
+  files (`station/` in the station plugin format, or `buildings.glb`,
+  `roads.glb`, `track_detail.glb`, `ground.glb`). The game reads the tile list
+  from `https://raw.githubusercontent.com/hop272/owts-stations/main/tiles/index.json`.
+  See `TILES.md` for the full format.
+- `schema/`: JSON Schema files for `station.json`, `index.json`, `tile.json`
+  and `tiles/index.json`.
+- `tools/`: `validate_station.py`, `package_station.py`, `validate_tile.py`,
+  `package_tile.py` and `check_zips.py` (Python 3 standard library only).
 - `.github/workflows/validate.yml`: pull-request check that validates every
-  station folder and `index.json`.
+  station folder, every tile folder, both indexes and the rebuilt zip hashes.
 
 The game repository holds only the game: the loader, the Stations menu tab and
 the download code. No station models are bundled with the game. The game never
@@ -62,6 +67,21 @@ The plugin model replaces the normal OSM station building(s) within 150 m of
 each covered station. Platforms, safety lines, station name boards and
 footbridges stay in both modes. If the plugin is switched off, missing or not
 compatible with the running game version, the normal station is drawn.
+
+## Editable tiles
+
+A tile is one 500 m chunk along the route, downloaded on demand like a station
+plugin when a route needs it and cached in the user's data folder. A tile's
+`tile.json` lists entries for `station`, `buildings`, `roads`, `track_detail`
+and `ground`; the game draws those entries instead of the generated map layers
+for that chunk, and keeps generated content for layers without an entry. A
+station entry is a normal station plugin folder inside the tile, so the station
+plugin format keeps working unchanged. See `TILES.md` for the zip layout, the
+index, schemas, tools and release workflow.
+
+The Stirling tile in `tiles/stirling/` (version 1.0.0) holds the Stirling
+station model (station plugin version 1.1.0, canopy name signs removed) and
+uses generated content for the other layers.
 
 ## Adding a station plugin
 

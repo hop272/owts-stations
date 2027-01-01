@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hop272/owts-stations/main/schema/tiles_index.schema.json",
+  "title": "Open World Train Sim editable tile index (tiles/index.json)",
+  "description": "The list the game reads from https://raw.githubusercontent.com/hop272/owts-stations/main/tiles/index.json. Each tile zip is a GitHub release asset; previews are served from the repository. Tiles are fetched only on demand when a route loads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tiles"],
+  "properties": {
+    "schema": {"const": 1},
+    "name": {"type": "string"},
+    "updated": {"type": "string"},
+    "description": {"type": "string"},
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "author", "version", "licence", "game_version", "world_position", "zip", "sha256"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+          },
+          "name": {"type": "string", "minLength": 1},
+          "author": {"type": "string", "minLength": 1},
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "licence": {"type": "string", "minLength": 1},
+          "game_version": {
+            "type": "string",
+            "pattern": "^\\s*(?:[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)(?:[ ,]+[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)*\\s*$"
+          },
+          "stations": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
+          "description": {"type": "string"},
+          "world_position": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "z"],
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "z": {"type": "number"}
+            }
+          },
+          "zip": {
+            "description": "URL or path of the tile zip, relative to this index.json or absolute. GitHub release asset URLs are recommended.",
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "description": "SHA-256 of the tile zip, 64 hex characters. A different hash is refused and deleted.",
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "size": {"type": "integer", "minimum": 0},
+          "preview": {"type": "string"}
+        }
+      }
+    }
+  }
+}

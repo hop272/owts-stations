@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hop272/owts-stations/main/schema/tile.schema.json",
+  "title": "Open World Train Sim editable tile manifest (tile.json)",
+  "description": "An editable tile is a folder or zip holding tile.json, preview.png, credits.txt and optional entry files. It covers one 500 m stream tile along the route. Entries: station (folder in the existing station plugin format), buildings, roads, track_detail and ground (binary glTF 2.0 .glb models). Layers without an entry keep the generated map content. A tile without any entry for a layer falls back to generated content for that layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "author", "version", "licence", "game_version", "world_position", "entries"],
+  "properties": {
+    "schema": {
+      "description": "Format version of this manifest. Must be 1.",
+      "const": 1
+    },
+    "id": {
+      "description": "Lower-case tile id, also the folder name under <user data>/tiles/installed/. 2 to 64 characters: a-z, 0-9, '.', '_' and '-'.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "name": {"type": "string", "minLength": 1},
+    "author": {"type": "string", "minLength": 1},
+    "version": {
+      "description": "Tile version X.Y.Z, same version as the tile index entry.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "licence": {"type": "string", "minLength": 1},
+    "game_version": {
+      "description": "Game version needed: comparators (>=, <=, >, <, =, ==) with X.Y.Z separated by spaces or commas.",
+      "type": "string",
+      "pattern": "^\\s*(?:[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)(?:[ ,]+[<>=]{1,2}\\s*[0-9]+\\.[0-9]+\\.[0-9]+)*\\s*$"
+    },
+    "description": {"type": "string"},
+    "stations": {
+      "description": "Optional station names covered by the tile. Used for notes and to replace the normal station building when the tile is installed before a route loads.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "world_position": {
+      "description": "World anchor of the tile in game metres: x east, y up, z south. The game assigns the tile to the 500 m route tile containing this point (nearest route point). Non-station entry GLB models are placed with their origin at this position. A station entry keeps its platform placement from station.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"}
+      }
+    },
+    "entries": {
+      "description": "At least one layer entry. One entry per kind. ground skips generated ground and ground shell; buildings skips generated scenery buildings, walls/barriers and structures; roads skips generated roads, ramps, decks and scenery roads; track_detail skips generated rails, ballast, sleepers, steelwork, buffers, platforms, safety lines, footbridges and subways; station loads the station plugin folder and places it on the platform from map data (station name boards stay).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind"],
+        "properties": {
+          "kind": {"enum": ["station", "buildings", "roads", "track_detail", "ground"]},
+          "dir": {
+            "description": "Station entry only: safe relative folder holding station.json, station.glb, preview.png and credits.txt in the existing station plugin format.",
+            "type": "string"
+          },
+          "file": {
+            "description": "Non-station entries only: plain .glb file name inside the tile folder, binary glTF 2.0, origin = tile world_position.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "preview": {
+      "description": "Plain PNG file name in the tile folder (default preview.png).",
+      "type": "string"
+    },
+    "credits": {
+      "description": "Plain text file name in the tile folder (default credits.txt). Must name where the content and textures came from.",
+      "type": "string"
+    }
+  }
+}

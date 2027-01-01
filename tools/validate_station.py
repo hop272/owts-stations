@@ -434,6 +434,50 @@ def main(argv):
                 print("  - %s" % e)
         else:
             print("OK   %s" % index_path)
+    # The same workflow step also validates editable tiles when tiles/index.json
+    # exists, including rebuilt deterministic zip hashes and sizes.
+    tile_index = "tiles/index.json"
+    tiles_dir = "tiles"
+    if do_all and os.path.isfile(tile_index) and os.path.isdir(tiles_dir):
+        try:
+            import validate_tile
+            import package_tile
+        except Exception as ex:
+            ok = False
+            print("FAIL tile validators: %s" % ex)
+        else:
+            errs = validate_tile.validate_index(tile_index, tiles_dir)
+            if errs:
+                ok = False
+                print("FAIL %s" % tile_index)
+                for e in errs:
+                    print("  - %s" % e)
+            else:
+                print("OK   %s" % tile_index)
+            try:
+                tidx = json.load(open(tile_index, encoding="utf-8"))
+            except Exception:
+                tidx = {"tiles": []}
+            for e in tidx.get("tiles", []):
+                folder = os.path.join(tiles_dir, e.get("id", ""))
+                if not os.path.isdir(folder):
+                    ok = False
+                    print("FAIL tile folder %s missing" % folder)
+                    continue
+                try:
+                    out_path, zip_name, manifest, sha, size = package_tile.make_zip(folder, "/tmp/owts-validate")
+                except SystemExit as ex:
+                    ok = False
+                    print("FAIL tile %s: %s" % (e.get("id"), ex))
+                    continue
+                if sha.lower() != str(e.get("sha256", "")).lower():
+                    ok = False
+                    print("FAIL tile %s: rebuilt zip sha256 %s != index %s" % (e.get("id"), sha, e.get("sha256")))
+                elif size != int(e.get("size", -1)):
+                    ok = False
+                    print("FAIL tile %s: rebuilt zip size %d != index %s" % (e.get("id"), size, e.get("size")))
+                else:
+                    print("OK   tile %s: zip %s %d bytes sha256 %s" % (e.get("id"), zip_name, size, sha))
     print("VALID" if ok else "INVALID")
     return 0 if ok else 1
 
