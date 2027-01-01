@@ -3,10 +3,10 @@
   "id": "stirling",
   "name": "Stirling Station",
   "author": "Struan Mountford",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "licence": "CC-BY-4.0",
   "game_version": ">=0.6.0",
-  "description": "Detailed model of Stirling railway station, Scotland: the 1915 James Miller sandstone entrance front with crow-stepped gables, clock and glass porch, the glazed concourse dome, white and blue platform buildings, glazed canopies with cast-iron columns and white valances, and the covered lattice footbridge with stairs and lifts. Built from freely licensed reference photos and OpenStreetMap data.",
+  "description": "Detailed model of Stirling railway station, Scotland: the 1915 James Miller sandstone entrance front with crow-stepped gables, clock and glass porch, the glazed concourse dome, white and blue platform buildings, glazed canopies with cast-iron columns and white valances, and the covered lattice footbridge with stairs and lifts. Built from freely licensed reference photos and OpenStreetMap data. Hanging canopy name signs removed; the game name boards stay on the platforms.",
   "stations": [
     "Stirling"
   ],
