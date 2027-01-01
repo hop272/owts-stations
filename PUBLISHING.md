@@ -118,3 +118,24 @@ To use the kit in a station plugin:
 Do not change `index.json` or the plugin format to publish the kit. The kit
 files stay in `assets/` in this repository and are copied into each plugin
 that uses them.
+
+## 7. Publishing a full editable tile (example: Stirling 1.1.0)
+
+A full tile authors the route area, not only a station. `tiles/stirling/` is the worked example. Its `tile.json` has five entries: `station` (folder in the station plugin format) and four GLB layer files `buildings.glb`, `roads.glb`, `track_detail.glb` and `ground.glb`. Each layer file carries its own embedded textures, so the tile zip stays a single download and the game needs no shared asset path.
+
+Layer rules:
+
+1. `ground` replaces generated ground and ground shells; include the terrain and every surface that must sit on it (platform tops, forecourt, pavements).
+2. `buildings` replaces generated scenery buildings, walls, barriers and structures; include real building footprints, boundary walls, railings and piers.
+3. `roads` replaces generated roads, ramps, decks and scenery roads; include only real road, forecourt and parking surfaces with kerbs and markings you can verify.
+4. `track_detail` replaces generated rails, ballast, sleepers, steel, buffers, platforms, safety lines, footbridges and subways for the whole tile. Include **every** track and platform in the tile area, not only the main line, or they disappear.
+5. Leave verifiable gaps out and let the game draw its generated signals, trees, bushes, grass and water. Do not add parked cars, signs or equipment that map data and free reference photos do not show.
+
+Publishing steps:
+
+1. Validate: `python3 tools/validate_tile.py --all` and `python3 tools/validate_station.py --all`.
+2. Package: `python3 tools/package_tile.py tiles/stirling /tmp/out --zip-url-base https://github.com/hop272/owts-stations/releases/download/<tag> --preview-base https://raw.githubusercontent.com/hop272/owts-stations/<branch>/tiles` and copy the printed entry into `tiles/index.json` (version, description, zip, sha256, size, preview).
+3. Upload `<id>-tile-<version>.zip` to a GitHub release with that tag. Never commit tile zips or GLB models to git history.
+4. If the branch is not yet on `main`, point the release and index preview URL at the branch during proof, then merge and re-cut the release from `main` and restore the `main` preview URL.
+5. Prove in the game with a fresh user folder, the real online index URL, download, install, all five entries drawn and override mask 15 reported. Delete proof frames and temporary files afterwards; the game repository must hold no tile content.
+

@@ -9,6 +9,7 @@ apart from the game repository:
   (`https://raw.githubusercontent.com/hop272/owts-stations/main/index.json`).
 - `stations/<id>/`: one folder per station plugin with `station.json`,
   `station.glb`, `preview.png` and `credits.txt`.
+- `tiles/<id>/`: editable 500 m route tiles (manifest `tile.json`, optional `station/` plugin folder and authored layer files `buildings.glb`, `roads.glb`, `track_detail.glb`, `ground.glb`). The Stirling tile at `tiles/stirling/` (version 1.1.0, release `v1.3.0`, zip `stirling-tile-1.1.0.zip`) authors all five entries: the station model, OSM-footprint buildings and walls, roads and forecourt, track detail with platforms and buffer stops, and the tile ground. Generated signals, trees, bushes, grass and water stay in the game; see [`TILES.md`](TILES.md) and [`PUBLISHING.md`](PUBLISHING.md) section 7.
 - `assets/`: shared CC0 station kit: textures, ready-made GLB parts
   (bench, lamp post, litter bin, planters, fence, railing, platform coping,
   canopy frame, name and number boards) and a starter Blender file. See
