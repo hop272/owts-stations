@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "Open World Train Sim editable tiles",
+  "updated": "2027-01-01",
+  "description": "Editable 500 m route tiles for Open World Train Sim. Each tile zip is a GitHub release asset; previews are served from this repository. The game downloads only the tile a loaded route needs.",
+  "tiles": [
+    {
+      "id": "stirling",
+      "name": "Stirling Station Tile",
+      "author": "Struan Mountford",
+      "version": "1.0.0",
+      "licence": "CC-BY-4.0",
+      "game_version": ">=0.6.0",
+      "stations": [
+        "Stirling"
+      ],
+      "description": "Stirling station on the 500 m route tile at Stirling. The station entry holds the detailed Stirling station model in the station plugin format, placed on the platform from the map data. Ground, roads, buildings, walls, track detail and scenery stay generated map content where this tile has no entry for that layer.",
+      "world_position": {
+        "x": -71.59,
+        "y": 14.4,
+        "z": -53.53
+      },
+      "zip": "https://github.com/hop272/owts-stations/releases/download/v1.2.0/stirling-tile-1.0.0.zip",
+      "sha256": "850c58f69db60ea5c3be5a250aa715154d7c56b1cd39e099f7ed5da78372a7c5",
+      "size": 4467536,
+      "preview": "https://raw.githubusercontent.com/hop272/owts-stations/main/tiles/stirling/preview.png"
+    }
+  ]
+}
