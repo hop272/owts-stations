@@ -101,3 +101,31 @@ to the real station's proportions, materials, colours and details.
 Editable tile packaging (tile.json, preview.png, station/): Open World Train Sim, 2027.
 The station/ folder inside this tile uses the station plugin format and credits above.
 Tile licence: CC-BY-4.0.
+
+Editable tile layers (buildings.glb, roads.glb, track_detail.glb, ground.glb)
+============================================================================
+
+Geometry in buildings.glb, roads.glb, track_detail.glb and ground.glb: created for Open
+World Train Sim by Struan Mountford, 2027, from OpenStreetMap data and the reference
+photographs listed above. CC-BY-4.0, same as the tile.
+
+Map data (c) OpenStreetMap contributors, Open Database Licence (ODbL 1.0),
+https://www.openstreetmap.org/copyright
+Used for: building footprints and heights, boundary walls and barriers, roads, footways,
+parking and forecourt areas, railway tracks and platforms, and building/property detail.
+
+Station parts from the OWTS Station Kit
+(https://github.com/hop272/owts-stations/tree/main/assets), CC0-1.0:
+railing, platform coping, lamp post, bench, litter bin, planter round and bike hoop
+geometry are merged into the tile layers with their own textures embedded.
+Kit textures from ambientCG (CC0-1.0), https://ambientcg.com: Bricks085, Rock051,
+Bricks112B, RoofingTiles013A, Concrete034, PaintedMetal012, PavingStones128, Planks040.
+See assets/CREDITS.md for the per-file sources.
+
+Procedural textures in the four tile layer files (roof tiles, stone, render, brick,
+window and shopfront atlases, paving, asphalt, ballast and grass ground) were drawn
+procedurally for this tile by Struan Mountford, 2027, and are original CC0-1.0 work.
+
+The reference photographs listed above remain the work of their authors and are not
+redistributed in this tile; they were used only as a visual guide. No third-party mesh
+or photo is included in the tile layer files.
