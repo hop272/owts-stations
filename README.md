@@ -59,7 +59,7 @@ names a platform and offsets from the platform edge and track direction. See
 - `placement.along_m`: shift along the platform, positive in the direction of
   travel from the platform midpoint.
 - `placement.height_m`: height above the platform top.
-- `placement.follow_track`: true (default) turns model +Z along the track.
+- `placement.follow_track`: true (default) turns model +Z along the track and, with engine support, bends the model along the platform carrier track curve over its placed length so platform edges stay parallel to curved rails with a constant gap. Long model triangles are split along the track before the bend.
 - `placement.rotation_deg`: extra turn clockwise seen from above (for example
   `180` to face a platform on the other side of the track).
 
