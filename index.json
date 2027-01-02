@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Open World Train Sim station plugins",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "description": "Station plugins for Open World Train Sim. Each zip is a GitHub release asset; previews are served from this repository.",
   "plugins": [
     {
@@ -24,16 +24,16 @@
       "id": "stirling",
       "name": "Stirling Station",
       "author": "Struan Mountford",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "licence": "CC-BY-4.0",
       "game_version": ">=0.6.0",
       "stations": [
         "Stirling"
       ],
-      "description": "Detailed model of Stirling railway station, Scotland: the 1915 James Miller sandstone entrance front with crow-stepped gables, clock and glass porch, the glazed concourse dome, white and blue platform buildings, glazed canopies with cast-iron columns and white valances, and the covered lattice footbridge with stairs and lifts. Built from freely licensed reference photos and OpenStreetMap data. Hanging canopy name signs removed; the game name boards stay on the platforms.",
-      "zip": "https://github.com/hop272/owts-stations/releases/download/v1.2.0/stirling-1.1.0.zip",
-      "sha256": "20543440719d760321d3bb8332116805fd9a43a2846a5882a9f121ad54a523ee",
-      "size": 2611272,
+      "description": "Detailed model of Stirling railway station, Scotland: the 1915 James Miller sandstone entrance front with crow-stepped gables, clock and glass porch, the glazed concourse dome, white and blue platform buildings, glazed canopies with cast-iron columns and white valances, and the covered lattice footbridge with stairs and lifts. Built from freely licensed reference photos and OpenStreetMap data. Hanging canopy name signs removed; the game name boards stay on the platforms. Placement follows the curved platform carrier track at Stirling (follow_track).",
+      "zip": "https://github.com/hop272/owts-stations/releases/download/v1.4.0/stirling-1.2.0.zip",
+      "sha256": "fcacfeeea76d618dbc6bf67605ac244284329dde9c1be475e8dbf9a505aed410",
+      "size": 2611305,
       "preview": "https://raw.githubusercontent.com/hop272/owts-stations/main/stations/stirling/preview.png"
     }
   ]

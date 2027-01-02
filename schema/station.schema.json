@@ -85,7 +85,7 @@
           "default": 0
         },
         "follow_track": {
-          "description": "When true (default) the model +Z axis is turned to follow the track direction at the platform, so the model is aligned to the line. When false the model keeps its world axes.",
+          "description": "When true (default) the model +Z axis is turned to follow the track direction at the platform, and the model is bent along the platform carrier track's horizontal curve over its placed length so platform edges stay parallel to curved rails and heights follow the rails (long triangles are split along the track before the bend). When false the model keeps its world axes and stays straight.",
           "type": "boolean",
           "default": true
         },
